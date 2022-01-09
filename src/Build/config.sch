@@ -128,7 +128,7 @@
 
   (define (select-target target)
     (case target
-      ((sparc standard-c dotnet)
+      ((sparc standard-c dotnet flimflam)
        (set! asm-table-generator sparc-table)
        (set! asm-comment-template "! ~a")
        (set! asm-define-template  "#define ~a ~a~%"))

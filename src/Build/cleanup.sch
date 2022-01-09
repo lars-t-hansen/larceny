@@ -34,6 +34,8 @@
   '(
     ("src" "Asm")
     ("src" "Asm" "Common")
+    ("src" "Asm" "Fence")
+    ("src" "Asm" "Flimflam")
     ("src" "Asm" "Standard-C")
     ("src" "Asm" "Intel")
     ("src" "Asm" "Sparc")

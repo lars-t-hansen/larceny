@@ -94,6 +94,7 @@
     ((arm64-native) (config (in-rts "fence-arm64-regs.cfg")))
     ((x86-64-native) (config (in-rts "fence-x86-64-regs.cfg")))
     ((petit) #t)
+    ((flimflam) (config (in-rts "flimflam-regs.cfg")))
     (else (error "No registers config file for this runtime-type: " *runtime-type*)))
   (catfiles (map in-include
                  '("globals.ch"

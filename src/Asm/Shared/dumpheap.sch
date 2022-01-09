@@ -414,7 +414,7 @@
 
 (define dump-char!
   (case (nbuild-parameter 'target-machine)
-    ((sparc x86-sass x86-nasm standard-c arm x86-64)
+    ((sparc x86-sass x86-nasm standard-c arm flimflam x86-64)
      (lambda (h c)
        (+ (* (char->integer c) twofiftysix) $imm.character)))
     ((**no-known-target-machines**)

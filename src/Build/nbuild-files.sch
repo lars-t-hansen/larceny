@@ -36,6 +36,11 @@
    'compiler
    '("common.imp.sch" "fence.imp.sch" "fence.imp2.sch")))
 
+(define *nbuild:flimflam/twobit-files*
+  (param-filename
+   'compiler
+   '("common.imp.sch" "flimflam.imp.sch" "flimflam.imp2.sch")))
+
 (define *nbuild:dotnet/twobit-files*
   (if (eq? 'dotnet (nbuild-parameter 'target-machine))
       (append 
@@ -89,7 +94,7 @@
      "layouts.sch"
      ,@(case *runtime-type* 
         ((sparc-native sassy-native arm-native arm-native0 arm64-native
-          x86-64-native)
+          x86-64-native flimflam)
          '("regs.sch"))
         (else '())))))
 
@@ -199,6 +204,14 @@
                         "pass5p2-x86-64.sch"))
       '()))
 
+(define *nbuild:flimflamasm-files*
+  (if (eq? 'flimflam (nbuild-parameter 'target-machine))
+      (append
+       (param-filename 'flimflam-asm
+                       `("asm-switches.sch"
+			 "pass5p2.sch")))
+      '()))
+
 (define *nbuild:dotnetasm-files* 
   (if (eq? 'dotnet (nbuild-parameter 'target-machine))
       (param-filename 'dotnet-asm
@@ -252,6 +265,7 @@
             ((x86-sass)   *nbuild:iasn/twobit-files*)
             ((x86-nasm)   *nbuild:petit/twobit-files*)  ; for now
 	    ((arm x86-64) *nbuild:fence/twobit-files*)	; common to all fence ports
+	    ((flimflam)   *nbuild:flimflam/twobit-files*)
             ((dotnet)     *nbuild:dotnet/twobit-files*) ; FIXME
             (else (error "nbuild:twobit-files: bad architecture.")))
 
@@ -273,6 +287,7 @@
     ((x86-sass)   *nbuild:x86-sass-files*)
     ((arm)        *nbuild:arm-fence-files*)
     ((x86-64)     *nbuild:x86-64-fence-files*)
+    ((flimflam)   *nbuild:flimflamasm-files*)
     ((dotnet)     *nbuild:dotnetasm-files*) ; FIXME
     (else (error "nbuild:machine-asm-files: bad architecture."))))
 
@@ -283,6 +298,7 @@
     ((x86-sass)   *nbuild:petit-heap-dumper-files*)
     ((x86-nasm)   *nbuild:petit-heap-dumper-files*)
     ((arm x86-64) *nbuild:petit-heap-dumper-files*)
+    ((flimflam)   '())
     ((dotnet)     *nbuild:dotnet-heap-dumper-files*) ; FIXME
     (else (error "nbuild:heap-dumper-files: bad architecture."))))
 

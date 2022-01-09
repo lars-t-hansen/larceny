@@ -409,13 +409,13 @@
     (case sym 
       ((macosx solaris clr-be)                  'big)
       ((macosx-el macosx-arm64 linux-el linux-x86-64 linux-arm-el linux-arm-el-hardfp linux-arm-el-hardfp0
-                  cygwin win32 clr-el)
+                  cygwin win32 clr-el flimflam)
        'little)
       (else (error 'platform->endianness "Unhandled case: ~a" sym))))
   (define (platform->os sym)
     (case sym 
       ((macosx macosx-el macosx-arm64 solaris linux-el linux-x86-64 cygwin linux-arm-el linux-arm-el-hardfp
-               linux-arm-el-hardfp0)
+               linux-arm-el-hardfp0 flimflam)
        'unix)
       ((win32) 'win32)
       ((clr-be) 'unix)     ; FIXME
@@ -492,7 +492,7 @@
           ;; if client says we're using unix or clr,
           ;; then just use value set by features.sch
 
-          ((unix clr-be clr-el)
+          ((unix clr-be clr-el flimflam)
                           *change-feature-set*)
 
           (else
@@ -598,6 +598,13 @@
             (set! *makefile-configuration* #f)
             (set! *heap-type* 'petit)
             (set! *runtime-type* 'petit))
+
+	   ((flimflam)
+            (set! *target:machine* 'flimflam)
+            (set! *target:machine-source* "Flimflam")
+            (set! *makefile-configuration* #f)
+            (set! *heap-type* 'flimflam)
+            (set! *runtime-type* 'flimflam))
 
            (else 
             (error "Unsupported architecture for native setup: "
