@@ -569,6 +569,8 @@
             (apply-fixups! (cdr fixups)))))
 
     (define (lookup-label l)
+      (display l) (newline)
+      (display (label.ident l)) (newline)
       (or (label-value as (label.ident l))
 	  (asm-error "Assembler error -- undefined label " l)))
 
