@@ -1,3 +1,4 @@
+(load "setup.sch")
 (setup 'target: 'flimflam 'native)
 (build-config-files)
 (load-compiler)

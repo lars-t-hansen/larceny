@@ -76,7 +76,8 @@
 
 (define-instruction $.label
   (lambda (instruction as)
-    (list-label instruction)))
+    (list-label instruction)
+    (emit-label! as (make-asm-label as (operand1 instruction)))))
 
 (define-instruction $.proc
   (lambda (instruction as)
@@ -170,13 +171,6 @@
       (list-instruction "setglbl" instruction)
       (emit-fixup! as 1 3 (emit-global as (operand1 instruction)))
       (emit! as bits))))
-
-;; TODO: This differs from the MacScheme version.  The reason is that
-;; label resolution differs from the MacScheme version, and labels are
-;; represented differently.  It is likely that emit-fixup-label!  has
-;; to change.  emit-fixup! and emit-fixup-label! are only used by the
-;; MacScheme version and have probably bitrotted vis-a-vis the
-;; representations used elsewhere.
 
 (define-instruction $lambda
   (let ((bits (bytevector 4 0 0 0 0 0 0 0 0)))

@@ -182,7 +182,7 @@
 ; at the given byte offset from the current location counter.
 
 (define (emit-fixup-label! as offset size l)
-  (as-fixups! as (cons (list (+ offset (as-lc as)) size (list l))
+  (as-fixups! as (cons (list (+ offset (as-lc as)) size l)
 		       (as-fixups as))))
 
 ; Allows the procedure proc of two arguments (code vector and current
@@ -569,9 +569,7 @@
             (apply-fixups! (cdr fixups)))))
 
     (define (lookup-label l)
-      (display l) (newline)
-      (display (label.ident l)) (newline)
-      (or (label-value as (label.ident l))
+      (or (label-value as l)
 	  (asm-error "Assembler error -- undefined label " l)))
 
 ;   (assemble-finalize-report! as)                      ; FIXME: temporary hack
@@ -652,7 +650,7 @@
   (if (and (pair? segment)
            (bytevector? (car segment))
            (vector? (cdr segment)))
-      (begin (display-bytevector (car segment))
+      (begin (write (car segment)) ;(display-bytevector (car segment))
              (newline)
              (write (cdr segment))
              (newline)
