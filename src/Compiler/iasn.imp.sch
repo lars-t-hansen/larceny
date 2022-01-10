@@ -644,11 +644,6 @@
     (internal:check->=:fix:fix/imm 660 #f)
     ))
 
-; This is actually used by Twobit now.
-
-(define $const/setreg                     ; const/setreg       const,k
-  (make-mnemonic 'const/setreg))
-
 ; Operations introduced by peephole optimizer.
 
 (define $op1/branchf                      ; op1/branchf        prim,L

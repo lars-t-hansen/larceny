@@ -482,8 +482,6 @@
   (make-mnemonic 'reg/setglbl))
 (define $reg/op3                          ; reg/op3            prim,k1,k2,k3
   (make-mnemonic 'reg/op3))
-(define $const/setreg                     ; const/setreg       const,k
-  (make-mnemonic 'const/setreg))
 (define $const/return                     ; const/return       const
   (make-mnemonic 'const/return))
 (define $global/setreg                    ; global/setreg      x,k

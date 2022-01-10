@@ -94,7 +94,7 @@
      "layouts.sch"
      ,@(case *runtime-type* 
         ((sparc-native sassy-native arm-native arm-native0 arm64-native
-          x86-64-native flimflam)
+          x86-64-native)
          '("regs.sch"))
         (else '())))))
 

@@ -2179,6 +2179,7 @@
 (define $trap (make-mnemonic 'trap))             ; trap    k1,k2,k3,exn
 (define $arity-dispatch                          ; arity-dispatch
   (make-mnemonic 'arity-dispatch))               ;   (case-lambda.mal)
+(define $const/setreg (make-mnemonic 'const/setreg)) ; const/setreg   const,k
 
 ; A peephole optimizer may define more instructions in some
 ; target-specific file.
