@@ -407,9 +407,9 @@
                      sassy nasm)
   (define (platform->endianness sym)
     (case sym 
-      ((macosx solaris clr-be)                  'big)
+      ((macosx solaris clr-be flimflam)               'big)
       ((macosx-el macosx-arm64 linux-el linux-x86-64 linux-arm-el linux-arm-el-hardfp linux-arm-el-hardfp0
-                  cygwin win32 clr-el flimflam)
+                  cygwin win32 clr-el)
        'little)
       (else (error 'platform->endianness "Unhandled case: ~a" sym))))
   (define (platform->os sym)
