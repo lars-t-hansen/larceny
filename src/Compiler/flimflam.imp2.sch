@@ -58,6 +58,7 @@
 ;(display-unions-and-intersections)
 
 ; Parameters.
+; FIXME: These are appropriate for 32-bit systems, we can do better on 64-bit.
 
 (define rep:min_fixnum (- (expt 2 29)))
 (define rep:max_fixnum (- (expt 2 29) 1))
