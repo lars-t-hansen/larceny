@@ -1,0 +1,21 @@
+Load `flimflam.sch` at the toplevel directory, this loads `setup.sch`,
+sets up the right configuration, builds configuration files, and loads
+the compiler.
+
+`compile&assemble` will generate flimflam bytecode.
+
+`compile-file` will generate a fasl file.
+
+Flimflam's bootstrap image is just a fasl file that flimflam loads and
+runs, but it has to be compiled in a special way so as not to use
+symbols, since normally the bootstrap image creates the symbol table:
+
+```
+(include-procedure-names #f)
+(include-variable-names #f)
+```
+
+To set those switches, evaluate `(flimflam-bootstrap-settings)` after loading
+the compiler.
+
+Code run directly as the bootstrap must also use no global variables.
