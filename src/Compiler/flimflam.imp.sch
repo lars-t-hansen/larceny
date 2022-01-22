@@ -1,7 +1,7 @@
 ;; Copyright 1991 William Clinger    -*- indent-tabs-mode: nil -*-
 ;;
 ;; Larceny -- target-specific information for Twobit's Flimflam back-end.
-;; 2022-01-09 / lars.t.hansen@gmail.com
+;; 2022-01-19 / lars.t.hansen@gmail.com
 
 ;; The maximum number of fixed arguments that may be followed by a rest
 ;; argument.  This limitation is removed by the macro expander.
@@ -232,8 +232,6 @@
     (.>:flo:flo       2 >:flo:flo        #f            53 ,:immortal ,:none)
     (.>=:flo:flo      2 >=:flo:flo       #f            54 ,:immortal ,:none)
 
-    (.flimflam-syscall 2 flimflam-syscall #f            1 ,:dead      ,:all)
-
     ;; TODO: iasn also has .bignum-add-step!, .bignum-subtract-step!,
     ;; and .bignum-multiply-step! in this table.
 
@@ -268,8 +266,7 @@
     (symbol?          1 symbol?          #f             8 ,:immortal ,:none)
     (number?          1 complex?         #f            28 ,:immortal ,:none)
     (complex?         1 complex?         #f            28 ,:immortal ,:none)
-    (real?            1 rational?        #f            29 ,:immortal ,:none)
-    (rational?        1 rational?        #f            29 ,:immortal ,:none)
+    (real?            1 real?            #f            29 ,:immortal ,:none)
     (integer?         1 integer?         #f            30 ,:immortal ,:none)
     (exact?           1 exact?           #f            31 ,:immortal ,:none)
     (inexact?         1 inexact?         #f            32 ,:immortal ,:none)
@@ -432,6 +429,7 @@
     (unspecified      0 unspecified      #f             5 ,:dead     ,:none)
     (undefined        0 undefined        #f             6 ,:dead     ,:none)
 
+    (.flimflam-syscall 2 flimflam-syscall #f            1 ,:dead      ,:all)
     )
   $r5rs-integrable-procedures$)))
 

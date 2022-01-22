@@ -148,8 +148,14 @@
     (lambda (instruction as)
       (list-instruction "op2imm" instruction)
       (emit-fixup! as 1 1 (op2-primcode (operand1 instruction)))
-      (emit-fixup! as 2 2 (operand2 instruction))
-      (emit! as bits))))
+      (let ((imm (cond ((char? (operand2 instruction))
+			(char->integer (operand2 instruction)))
+		       ((fixnum? (operand2 instruction))
+			(operand2 instruction))
+		       (else
+			(error "Immediate of unknown type" (operand2 instruction))))))
+	(emit-fixup! as 2 2 imm)
+	(emit! as bits)))))
 
 (define-instruction $const
   (let ((bits (bytevector 6 0 0 0)))
@@ -381,9 +387,9 @@
     (lambda (instruction as)
       (list-instruction "trap" instruction)
       (emit-fixup! as 1 1 (operand1 instruction))
-      (emit-fixup! as 2 2 (operand2 instruction))
-      (emit-fixup! as 3 3 (operand3 instruction))
-      (emit-fixup! as 4 3 (operand4 instruction))
+      (emit-fixup! as 2 1 (operand2 instruction))
+      (emit-fixup! as 3 1 (operand3 instruction))
+      (emit-fixup! as 4 2 (operand4 instruction))
       (emit! as bits))))
 
 (define-instruction $const/setreg
