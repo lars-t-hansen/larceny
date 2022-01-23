@@ -402,8 +402,8 @@
   (let ((bits (bytevector 35 0 0 0 0)))
     (lambda (instruction as)
       (list-instruction "const/setreg" instruction)
-      (emit-fixup! as 1 3 (emit-datum as (operand1 instruction)))
-      (emit-fixup! as 4 1 (operand2 instruction))
+      (emit-fixup! as 1 1 (operand2 instruction))
+      (emit-fixup! as 2 3 (emit-datum as (operand1 instruction)))
       (emit! as bits))))
 
 
