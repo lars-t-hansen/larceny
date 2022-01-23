@@ -152,6 +152,12 @@
 			(char->integer (operand2 instruction)))
 		       ((fixnum? (operand2 instruction))
 			(operand2 instruction))
+		       ((eq? (operand2 instruction) #t)
+			$imm.true)
+		       ((eq? (operand2 instruction) #f)
+			$imm.false)
+		       ((eq? (operand2 instruction) '())
+			$imm.null)
 		       (else
 			(error "Immediate of unknown type" (operand2 instruction))))))
 	(emit-fixup! as 2 2 imm)

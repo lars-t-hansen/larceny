@@ -79,11 +79,12 @@
 (define op2-primcode op1-primcode)
 (define op3-primcode op1-primcode)
 
-;; This predicate returns #t iff its argument will be represented
-;; as a fixnum on the target machine.
-
-;; TODO: The following is appropriate for 32-bit, but not for 64-bit,
-;; where it will cause some pessimization in the generated code.
+;; `smallint?` returns #t iff its argument will be represented as a
+;; fixnum on the target machine.
+;;
+;; TODO: This definition is appropriate for 32-bit, but not for
+;; 64-bit, where it will cause some pessimization in the generated
+;; code.
 
 (define smallint?
   (let* ((least (- (expt 2 29)))
@@ -104,12 +105,21 @@
            (<= least x greatest)))))
 
 (define (flimflam-eq-imm? x)
+  ;; If this is extended to characters, then the instruction encoding
+  ;; has to change, or the encoded character range will be smaller
+  ;; than for flimflam-char-imm?.  Either way, the handling of the
+  ;; immediate in pass5p2.sch will have to be aware of the instruction
+  ;; being encoded.
   (or (flimflam-imm? x)
       (eq? x #t)
       (eq? x #f)
       (eq? x '())))
 
-(define (valid-typetag? x)
+(define (flimflam-char-imm? x)
+  (and (char? x)
+       (< (char->integer x) 65536)))
+
+(define (flimflam-typetag? x)
   (and (fixnum? x)
        (<= 0 x 7)))
 
@@ -308,11 +318,11 @@
     (string-set!      3 ustring-set!:trusted #f         3 ,:dead     ,:string)
     (make-vector      2 make-vector      #f            27 ,:dead     ,:none)
     (vector-ref       2 vector-ref      ,flimflam-imm? 28 ,:vector   ,:none)
-    (char<?           2 char<?           ,char?        29 ,:immortal ,:none)
-    (char<=?          2 char<=?          ,char?        30 ,:immortal ,:none)
-    (char=?           2 char=?           ,char?        31 ,:immortal ,:none)
-    (char>?           2 char>?           ,char?        32 ,:immortal ,:none)
-    (char>=?          2 char>=?          ,char?        33 ,:immortal ,:none)
+    (char<?           2 char<?     ,flimflam-char-imm? 29 ,:immortal ,:none)
+    (char<=?          2 char<=?    ,flimflam-char-imm? 30 ,:immortal ,:none)
+    (char=?           2 char=?     ,flimflam-char-imm? 31 ,:immortal ,:none)
+    (char>?           2 char>?     ,flimflam-char-imm? 32 ,:immortal ,:none)
+    (char>=?          2 char>=?    ,flimflam-char-imm? 33 ,:immortal ,:none)
     (vector-set!      3 vector-set!      #f             0 ,:dead     ,:vector)
     (remainder        2 remainder        #f            34 ,:immortal ,:none))
   $minimal-integrable-procedures$)))
@@ -353,7 +363,7 @@
     (make-bytevector  1 make-bytevector  #f            51 ,:dead     ,:none)
     (procedure-length 1 procedure-length #f            52 ,:dead     ,:none)
     (make-procedure   1 make-procedure   #f            53 ,:dead     ,:none)
-    (typetag-set!     2 typetag-set! ,valid-typetag?   56 ,:dead     ,:all)
+    (typetag-set!     2 typetag-set! ,flimflam-typetag?  56 ,:dead     ,:all)
     (fxlogand         2 fxlogand         #f            40 ,:immortal ,:none)
     (fxlogior         2 fxlogior         #f            41 ,:immortal ,:none)
     (fxlogxor         2 fxlogxor         #f            42 ,:immortal ,:none)
