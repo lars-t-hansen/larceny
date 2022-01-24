@@ -349,7 +349,7 @@
     (lambda (instruction as)
       (list-instruction "movereg" instruction)
       (emit-fixup! as 1 1 (operand1 instruction))
-      (emit-fixup! as 2 2 (operand2 instruction))
+      (emit-fixup! as 2 1 (operand2 instruction))
       (emit! as bits))))
 
 (define-instruction $jump
