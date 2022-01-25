@@ -66,9 +66,13 @@
           (else 
            (loop (cdr x))))))
 
-(define prim-arity cadr)
+;; twobit does not use these accessors much but frequently assumes
+;; things about the structure of the table.  see cgenv-initial in
+;; pass4.aux.sch.
+
+(define prim-arity cadr)                ; Not used anywhere
 (define prim-opcodename caddr)
-(define prim-immediate? cadddr)
+(define prim-immediate? cadddr)         ; Not used anywhere
 (define (prim-primcode entry) (car (cddddr entry)))
 ;; effects-that-kill-result (cadr (cddddr entry))
 ;; effects that kill-available (caddr (cddddr entry))
@@ -193,11 +197,11 @@
     (.vector-set!:trusted:nwb
                       3 vector-set!:trusted:nwb #f      2 ,:dead   ,:vector)
     (.string-length:str
-                      1 ustring-length:str #f          17 ,:immortal ,:none)
+                      1 string-length:str #f          17 ,:immortal ,:none)
     (.string-ref:trusted
-                      2 ustring-ref:trusted #f          8 ,:string   ,:none)
+                      2 string-ref:trusted #f          8 ,:string   ,:none)
     (.string-set!:trusted
-                      3 ustring-set!:trusted
+                      3 string-set!:trusted
                                         ,flimflam-imm?  3 ,:dead  ,:string)
 
     ;; TODO: should support immediate index for bytevector-ref
@@ -292,8 +296,8 @@
     (char?            1 char?            #f             9 ,:immortal ,:none)
     (char->integer    1 char->integer    #f            10 ,:immortal ,:none)
     (integer->char    1 integer->char    #f            12 ,:immortal ,:none)
-    (string?          1 ustring?         #f            40 ,:immortal ,:none)
-    (string-length    1 ustring-length:str #f           2 ,:immortal ,:none)
+    (string?          1 string?         #f            40 ,:immortal ,:none)
+    (string-length    1 string-length:str #f           2 ,:immortal ,:none)
     (vector?          1 vector?          #f            41 ,:immortal ,:none)
     (vector-length    1 vector-length    #f            42 ,:immortal ,:none)
     (procedure?       1 procedure?       #f            43 ,:immortal ,:none)
@@ -312,10 +316,10 @@
     (=                2 =               ,flimflam-imm? 23 ,:immortal ,:none)
     (>                2 >               ,flimflam-imm? 24 ,:immortal ,:none)
     (>=               2 >=              ,flimflam-imm? 25 ,:immortal ,:none)
-    (make-string      2 make-ustring     #f            26 ,:dead     ,:none)
-    (string-ref       2 ustring-ref:trusted
+    (make-string      2 make-string     #f            26 ,:dead     ,:none)
+    (string-ref       2 string-ref:trusted
                                        ,flimflam-imm?   8 ,:string   ,:none)
-    (string-set!      3 ustring-set!:trusted #f         3 ,:dead     ,:string)
+    (string-set!      3 string-set!:trusted #f         3 ,:dead     ,:string)
     (make-vector      2 make-vector      #f            27 ,:dead     ,:none)
     (vector-ref       2 vector-ref      ,flimflam-imm? 28 ,:vector   ,:none)
     (char<?           2 char<?     ,flimflam-char-imm? 29 ,:immortal ,:none)
