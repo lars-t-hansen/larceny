@@ -15,7 +15,7 @@ symbols, since normally the bootstrap image creates the symbol table:
 (include-variable-names #f)
 ```
 
-To set those switches, evaluate `(flimflam-bootstrap-settings)` after loading
-the compiler.
+To set those switches during compilation, compile with
+`compile-bootstrap-file` instead of `compile-file`.
 
 Code run directly as the bootstrap must also use no global variables.
