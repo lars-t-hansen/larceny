@@ -1,3 +1,5 @@
+;; -*- fill-column: 80 -*-
+
 (include-source-code)
 (load "setup.sch")
 (setup 'target: 'flimflam 'native)
@@ -9,9 +11,27 @@
 		 (include-variable-names #f))
     (compile-file filename)))
 
+;; Let $LARCENY be this Larceny source tree.
+;;
+;; The list of files for flimflam mirrors common-heap-files in
+;; $LARCENY/src/Lib/makefile.sch as much as possible.
+;; 
+;; Files in ../flimflam/larceny/src are broadly copies of files from in $LARCENY/src
+;;
+;; Files in ../flimflam/lib are broadly replacements for bits commented out from
+;; the copied larceny files.
+
 (define (compile-heap-files)
+  (for-each assemble-file
+	    '("../flimflam/larceny/src/lib/common/malcode.mal"))
   (for-each compile-file
-	    '("../flimflam/larceny/raw-apply.sch"
+	    '("../flimflam/lib/syscall.sch"
+	      "../flimflam/lib/debugmsg.sch"
+	      "../flimflam/larceny/src/lib/common/layouts.sch"
+	      "../flimflam/larceny/src/lib/common/typetags.sch"
+	      "../flimflam/larceny/src/lib/common/syscall-id.sch"
+	      "../flimflam/larceny/src/lib/common/sys-unix.sch"
+	      "../flimflam/larceny/src/lib/common/system-interface.sch"
 	      "../flimflam/larceny/symbols.sch"
 	      "../flimflam/larceny/control.sch"
 	      "../flimflam/larceny/primops.sch"
