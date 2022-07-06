@@ -16,10 +16,11 @@
 ;; The list of files for flimflam mirrors common-heap-files in
 ;; $LARCENY/src/Lib/makefile.sch as much as possible.
 ;; 
-;; Files in ../flimflam/larceny/src are broadly copies of files from in $LARCENY/src
+;; Files in ../flimflam/larceny/src/lib are broadly copies of files from in
+;; $LARCENY/src/lib.
 ;;
 ;; Files in ../flimflam/lib are broadly replacements for bits commented out from
-;; the copied larceny files.
+;; the copied Larceny files.
 
 (define (compile-heap-files)
   (for-each assemble-file
@@ -32,8 +33,13 @@
 	      "../flimflam/larceny/src/lib/common/syscall-id.sch"
 	      "../flimflam/larceny/src/lib/common/sys-unix.sch"
 	      "../flimflam/larceny/src/lib/common/system-interface.sch"
+	      "../flimflam/larceny/src/lib/common/error0.sch"
+	      "../flimflam/larceny/src/lib/arch/fence/primops.sch"
+	      "../flimflam/larceny/src/lib/common/sysparam.sch"
+	      "../flimflam/larceny/src/lib/common/struct.sch"
+	      "../flimflam/larceny/src/lib/common/command-line.sch"
+	      "../flimflam/larceny/src/lib/common/list.sch"
 	      "../flimflam/larceny/symbols.sch"
 	      "../flimflam/larceny/control.sch"
-	      "../flimflam/larceny/primops.sch"
 	      "../flimflam/larceny/error.sch")))
 
