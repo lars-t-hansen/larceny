@@ -363,7 +363,7 @@
     (fxlognot         1 fxlognot         #f            21 ,:immortal ,:none)
     (bytevector?      1 bytevector?      #f            49 ,:immortal ,:none)
     (bytevector-length 1 bytevector-length #f          50 ,:immortal ,:none)
-    (bytevector-fill! 2 bytevector-fill! #f            55 ,:dead     ,:string)
+    ;(bytevector-fill! 2 bytevector-fill! #f            55 ,:dead     ,:string)
     (make-bytevector  1 make-bytevector  #f            51 ,:dead     ,:none)
     (procedure-length 1 procedure-length #f            52 ,:dead     ,:none)
     (make-procedure   1 make-procedure   #f            53 ,:dead     ,:none)
