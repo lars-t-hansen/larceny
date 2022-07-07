@@ -39,6 +39,9 @@
 	      "../flimflam/larceny/src/lib/common/struct.sch"
 	      "../flimflam/larceny/src/lib/common/command-line.sch"
 	      "../flimflam/larceny/src/lib/common/list.sch"
+	      "../flimflam/larceny/src/lib/common/vector.sch"
+	      "../flimflam/larceny/src/lib/common/bytevector.sch"
+	      "../flimflam/larceny/src/lib/common/string.sch"
 	      "../flimflam/larceny/symbols.sch"
 	      "../flimflam/larceny/control.sch"
 	      "../flimflam/larceny/error.sch")))
