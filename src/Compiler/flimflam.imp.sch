@@ -443,7 +443,9 @@
     (unspecified      0 unspecified      #f             5 ,:dead     ,:none)
     (undefined        0 undefined        #f             6 ,:dead     ,:none)
 
-    (.flimflam-syscall 2 flimflam-syscall #f            1 ,:dead      ,:all)
+    (.flimflam-syscall 2 flimflam-syscall #f            1 ,:dead     ,:all)
+    (.creg            0 creg             #f            74 ,:dead     ,:all)
+    (.creg-set!       1 creg-set!        #f            75 ,:dead     ,:none)
     )
   $r5rs-integrable-procedures$)))
 
