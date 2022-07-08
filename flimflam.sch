@@ -42,7 +42,13 @@
 	      "../flimflam/larceny/src/lib/common/vector.sch"
 	      "../flimflam/larceny/src/lib/common/bytevector.sch"
 	      "../flimflam/larceny/src/lib/common/string.sch"
-	      "../flimflam/larceny/symbols.sch"
-	      "../flimflam/larceny/control.sch"
-	      "../flimflam/larceny/error.sch")))
+	      "../flimflam/larceny/src/lib/common/control.sch"
+	      "../flimflam/larceny/src/lib/common/hash.sch"
+	      "../flimflam/larceny/src/lib/common/preds.sch"
+	      "../flimflam/larceny/src/lib/common/oblist.sch"
+	      "../flimflam/larceny/src/lib/common/mcode.sch"
+	      ;; Skipping memstats.sch for the time being
+	      "../flimflam/larceny/src/lib/common/record.sch"
+	      "../flimflam/larceny/src/lib/common/condition.sch"
+	      )))
 
