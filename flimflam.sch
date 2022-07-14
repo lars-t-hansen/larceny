@@ -43,9 +43,11 @@
 	      "../flimflam/larceny/src/lib/common/bytevector.sch"
 	      "../flimflam/larceny/src/lib/common/string.sch"
 	      "../flimflam/larceny/src/lib/common/control.sch"
+	      "../flimflam/lib/interrupts.sch"
 	      "../flimflam/larceny/src/lib/common/hash.sch"
 	      "../flimflam/larceny/src/lib/common/preds.sch"
 	      "../flimflam/larceny/src/lib/common/oblist.sch"
+	      "../flimflam/lib/oblist-init.sch"
 	      "../flimflam/larceny/src/lib/common/mcode.sch"
 	      ;; Skipping memstats.sch for the time being
 	      "../flimflam/larceny/src/lib/common/record.sch"
