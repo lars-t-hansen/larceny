@@ -25,7 +25,10 @@
 (define (compile-heap-files)
   (for-each assemble-file
 	    '("../flimflam/larceny/src/lib/common/malcode.mal"))
-  (for-each compile-file
+  (for-each (lambda (f)
+	      (display f)
+	      (newline)
+	      (compile-file f))
 	    '("../flimflam/lib/syscall.sch"
 	      "../flimflam/lib/debugmsg.sch"
 	      "../flimflam/larceny/src/lib/common/layouts.sch"
@@ -43,11 +46,11 @@
 	      "../flimflam/larceny/src/lib/common/bytevector.sch"
 	      "../flimflam/larceny/src/lib/common/string.sch"
 	      "../flimflam/larceny/src/lib/common/control.sch"
-	      "../flimflam/lib/interrupts.sch"
+	      ;"../flimflam/lib/interrupts.sch"
 	      "../flimflam/larceny/src/lib/common/hash.sch"
 	      "../flimflam/larceny/src/lib/common/preds.sch"
 	      "../flimflam/larceny/src/lib/common/oblist.sch"
-	      "../flimflam/lib/oblist-init.sch"
+	      ;"../flimflam/lib/oblist-init.sch"
 	      "../flimflam/larceny/src/lib/common/mcode.sch"
 	      ;; Skipping memstats.sch for the time being
 	      "../flimflam/larceny/src/lib/common/record.sch"
