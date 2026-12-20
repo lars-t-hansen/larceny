@@ -6,9 +6,29 @@
 (build-config-files)
 (load-compiler)
 
+;; Taken from driver-larceny.sch because driver-twobit.sch does not include
+;; these definitions, for whatever reason.
+
+(define (source-file-name)
+  (let ((fn (current-source-file)))
+    (if (string? fn)
+        (let ((sym (string->symbol fn)))
+          (current-source-file sym)
+          sym)
+        fn)))
+
+(define (twobit:source-location-recorder position-table)
+  (set! source-file-positions position-table)
+  (unspecified))
+
+(source-location-recorder twobit:source-location-recorder)
+
+;; End source tracking
+
 (define (compile-bootstrap-file filename)
   (parameterize ((include-procedure-names #f)
-		 (include-variable-names #f))
+		 (include-variable-names #f)
+		 (include-source-code #f))
     (compile-file filename)))
 
 ;; Let $LARCENY be this Larceny source tree.
