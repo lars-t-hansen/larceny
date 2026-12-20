@@ -46,19 +46,19 @@
   (broken? %ephemeron-broken? %ephemeron-broken!))
 
 (define (make-ephemeron key datum)
-  (if (> (major-gc-counter) next-breaking)
+  (if (> (counter) next-breaking)
       (break-ephemera!))
   (if (eq? key datum)
       (%make-ephemeron key same-as-key #f)
       (%make-ephemeron key datum #f)))
 
 (define (ephemeron-key x)
-  (if (> (major-gc-counter) next-breaking)
+  (if (> (counter) next-breaking)
       (break-ephemera!))
   (%ephemeron-key x))
 
 (define (ephemeron-datum x)
-  (if (> (major-gc-counter) next-breaking)
+  (if (> (counter) next-breaking)
       (break-ephemera!))
   (let ((result (%ephemeron-datum x)))
     (if (eq? result same-as-key)
@@ -66,14 +66,44 @@
         result)))
 
 (define (ephemeron-broken? x)
-  (if (> (major-gc-counter) next-breaking)
+  (if (> (counter) next-breaking)
       (break-ephemera!))
   (%ephemeron-broken? x))
 
 ;;; The specification of reference-barrier in SRFI 124 makes no
-;;; sense at all, and the only implementation given is this one.
+;;; sense at all, and the only implementation given is this one:
+;;;
+;;;     (define (reference-barrier key) #t)
+;;;
+;;; I believe the intended purpose of reference-barrier is to
+;;; prevent its argument from becoming unreachable until after
+;;; the reference-barrier procedure returns.  The implementation
+;;; quoted above doesn't accomplish that, because it is trivial
+;;; for an optimizing compiler to replace all calls to that
+;;; implementation of the reference-barrier procedure by the
+;;; constant #t.
+;;;
+;;; So the reference-barrier procedure needs to refer to its
+;;; argument in some way that can't have any side effects,
+;;; but in such a way as to prevent an optimizing compiler
+;;; from recognizing that it has no side effects.
+;;;
+;;; In Larceny, the reference-barrier can accomplish that
+;;; by passing its argument to some side-effect-free primitive
+;;; that Twobit will never know anything about.
 
-(define (reference-barrier key) #t)
+;;; This procedure does nothing, but should be complicated
+;;; enough to keep the Twobit compiler from figuring that out.
+
+(define (keep-live x)
+  (if (= (.internal:machine-address x)
+	 (current-second))
+      (keep-live (- (current-second) 1e6))
+      #!unspecified))
+
+(define reference-barrier
+  (lambda (obj)
+    (keep-live obj)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -87,12 +117,42 @@
 ;;; to a fraction of runtime at most 1/N, ephemerons are broken
 ;;; only after N major garbage collections have been performed.
 ;;; Furthermore the overhead is avoided altogether in programs
-;;; that don't import (srfi 124).
+;;; that don't import (srfi 124) or (srfi 254).
 
-(define gcs-between-breaking 10)
+;;; The details of that policy depend upon which collector
+;;; we're using.
+
+(define (using-this-collector? tech)
+  (if (memq tech (features))
+      #t
+      #f))
+
+(define (using-stop-and-copy-collector?)
+  (using-this-collector? 'stop-and-copy))
+
+(define (using-generational-collector?)
+  (using-this-collector? 'generational))
+
+(define (using-regional-collector?)
+  (using-this-collector? 'regional))
+
+(define gcs-between-breaking 10)    ; default if we don't know which gc
+
+(define counter
+  (cond ((using-stop-and-copy-collector?)
+	 (set! gcs-between-breaking 5)
+	 major-gc-counter)
+	((using-generational-collector?)
+	 (set! gcs-between-breaking 2)
+	 major-gc-counter)
+	((using-regional-collector?)
+	 (set! gcs-between-breaking 1000)
+	 gc-counter)
+	(else
+	 major-gc-counter)))
 
 (define next-breaking
-  (+ (major-gc-counter)
+  (+ (counter)
      gcs-between-breaking))
 
 (define (break-ephemera!)
@@ -125,6 +185,6 @@
     (vector-for-each walk-singly-referenced! v5))
 
   (set! next-breaking
-        (+ (major-gc-counter)
+        (+ (counter)
            gcs-between-breaking)))
 

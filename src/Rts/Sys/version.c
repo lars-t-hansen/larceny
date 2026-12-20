@@ -30,9 +30,10 @@
  *                              0.98         7 Mar 2015     60876f5
  *  Goldie                      0.99        25 May 2016     4671a1f
  *  Grain Alcohol and Rainwater 1.3          6 Aug 2017     567b862
- *  Group Commander Mandrake
- *  Hair Mussed
- *  Hi There!
+ *  Group Commander Mandrake    1.4         16 Nov 2026     2077092
+ *  Hair Mussed                 1.5         17 Nov 2026     f7d752a
+ *  Hi There!                   2.0         21 Nov 2026     257694f
+ *                              2.0.1
  *  Horsing Around
  *  Ignorant Peons
  *  Important Promotions
@@ -69,10 +70,10 @@
 
 #include "config.h"
 
-int  larceny_major_version = 1;
-int  larceny_minor_version = 3;
-/* char *larceny_version_qualifier = " \"Grain Alcohol and Rainwater\""; */
-char *larceny_version_qualifier = ".1a2";
+int  larceny_major_version = 2;
+int  larceny_minor_version = 0;
+char *larceny_version_qualifier = ".1 \"Hi There!\"";
+/* char *larceny_version_qualifier = ".4a1"; */
 
 char *date = DATE " " TIME;
 char *user = USER;

@@ -8,6 +8,10 @@
           )
   (import (scheme base)
           (rnrs hashtables)
-          (primitives sro major-gc-counter))
+          (primitives sro
+		      major-gc-counter
+		      gc-counter
+		      current-second
+		      .internal:machine-address key))
 
   (include "124.body.scm"))

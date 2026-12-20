@@ -3,8 +3,12 @@
 ERR5RS Standard Libraries
 -------------------------
 
-<<Standards,ERR5RS>> has been superseded by the R7RS, so the
+<<Standards,ERR5RS>> has been superseded by the R7RS, so
+all of the
 libraries described below are now deprecated.
+Some of these libraries influenced the design
+of R7RS standards, and are documented here to
+record that history.
 
 
 [[Err5rsLoadSection]]
@@ -57,7 +61,7 @@ semantics for programs that violate the specification.
 
 This section describes the `(err5rs records procedural)` library.
 
-proc:make-rtd[args="name fieldspecs",optargs="parent-rtd"]
+proc:make-rtd[args="name fieldspecs"]
 proctempl:make-rtd[args="name fieldspecs parent-rtd"]
 proctempl:make-rtd[args="name fieldspecs parent-rtd option ..."]
 

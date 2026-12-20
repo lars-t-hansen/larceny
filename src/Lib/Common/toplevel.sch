@@ -79,6 +79,8 @@
   (environment-set! null '.cdr .cdr)
   (environment-set! null '.append .append)
   (environment-set! null '.make-promise .make-promise)
+  (environment-set! null '.make-case-lambda .make-case-lambda)
+  (environment-set! null 'case-lambda:make case-lambda:make)
   (environment-set! null '.make-cell .make-cell)
   (environment-set! null '.cell-ref .cell-ref)
   (environment-set! null '.cell-set! .cell-set!)
@@ -843,6 +845,56 @@
   (environment-set! larc 'bytevector-like-equal? bytevector-like-equal?)
   (environment-set! larc 'bytevector-like-copy bytevector-like-copy)
 
+  ;; numeric vectors
+  ;; The read procedure could get by with just make-numvec.
+  ;; The others are for SRFI 160, SRFI 4, and (scheme vector @).
+
+  (environment-set! larc 'make-numvec make-numvec) ; for read procedure
+
+  (environment-set! larc 'new-numvec new-numvec)
+  (environment-set! larc 'numeric-vector? numeric-vector?)
+  (environment-set! larc 'larceny:numvec.hashcode larceny:numvec.hashcode)
+  (environment-set! larc 'larceny:numvec.bv larceny:numvec.bv)
+
+  (environment-set! larc 'larceny:numvec-getter larceny:numvec-getter)
+  (environment-set! larc 'larceny:numvec-setter larceny:numvec-setter)
+  (environment-set! larc 'larceny:numvec-predicate larceny:numvec-predicate)
+
+  (environment-set! larc 'larceny:numvec->list larceny:numvec->list)
+
+  (environment-set! larc 'bytevector-c64-native-ref
+		    bytevector-c64-native-ref)
+  (environment-set! larc 'bytevector-c64-native-set!
+		    bytevector-c64-native-set!)
+  (environment-set! larc 'bytevector-c128-native-ref
+		    bytevector-c128-native-ref)
+  (environment-set! larc 'bytevector-c128-native-set!
+		    bytevector-c128-native-set!)
+
+  (environment-set! larc 'u8? u8?)
+  (environment-set! larc 's8? s8?)
+  (environment-set! larc 'u16? u16?)
+  (environment-set! larc 's16? s16?)
+  (environment-set! larc 'u32? u32?)
+  (environment-set! larc 's32? s32?)
+  (environment-set! larc 'u64? u64?)
+  (environment-set! larc 's64? s64?)
+  (environment-set! larc 'f32? f32?)
+  (environment-set! larc 'f64? f64?)
+  (environment-set! larc 'c64? c64?)
+  (environment-set! larc 'c128? c128?)  
+
+  (environment-set! larc 'larceny:numvec-hashcode->element-width
+		    larceny:numvec-hashcode->element-width)
+  (environment-set! larc 'larceny:numvec-hashcode->int-tag
+		    larceny:numvec-hashcode->int-tag)
+  (environment-set! larc 'larceny:numvec-hashcode->symbol-tag
+		    larceny:numvec-hashcode->symbol-tag)
+  (environment-set! larc 'larceny:numvec-symtag->int-tag
+		    larceny:numvec-symtag->int-tag)
+  (environment-set! larc 'larceny:numvec-symtag->width
+		    larceny:numvec-symtag->width)
+
   ;; strings
 
   (environment-set! larc 'string-copy! string-copy!)
@@ -1089,10 +1141,34 @@
 
   (environment-set! larc 'record-indexer record-indexer) ; MzScheme
 
+  ;; For the open-coded accessors of define-record-type (record.sch).
+
+  (environment-set! larc 'record-ref:bummed record-ref:bummed)
+  (environment-set! larc 'record-set!:bummed record-set!:bummed)
+  (environment-set! larc 'record:wrong-type record:wrong-type)
+  (environment-set! larc 'record:inline-hierarchy-vector
+                    record:inline-hierarchy-vector)
+
   ;; record printers
 
   (environment-set! larc 'rtd-printer rtd-printer)
   (environment-set! larc 'rtd-printer-set! rtd-printer-set!)
+
+  ;; feature markers of compiled code (#lap, #lop)
+
+  (environment-set! larc 'list->code-features list->code-features)
+  (environment-set! larc 'make-code-features make-code-features)
+  (environment-set! larc 'code-features? code-features?)
+  (environment-set! larc 'code-features-kind code-features-kind)
+  (environment-set! larc 'code-features-clauses code-features-clauses)
+  (environment-set! larc 'code-features-clause code-features-clause)
+  (environment-set! larc 'code-features-assumes code-features-assumes)
+  (environment-set! larc 'code-features-guarantees code-features-guarantees)
+  (environment-set! larc 'write-code-features write-code-features)
+  (environment-set! larc 'system-code-features system-code-features)
+  (environment-set! larc 'system-code-requirements system-code-requirements)
+  (environment-set! larc 'code-features-problems code-features-problems)
+  (environment-set! larc 'check-code-features! check-code-features!)
 
   ;; R7RS exception mechanism
 
@@ -1896,6 +1972,8 @@
 
   (environment-set! larc 'current-second current-second)
   (environment-set! larc 'current-seconds current-seconds)
+  (environment-set! larc 'larceny:monotonic-nanoseconds
+                    larceny:monotonic-nanoseconds)
   (environment-set! larc 'twobit-timer-hook twobit-timer-hook)
 
 

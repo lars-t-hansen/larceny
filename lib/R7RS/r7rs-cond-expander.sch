@@ -124,6 +124,8 @@
            ;; Larceny can always represent every Unicode character,
            ;; but Unicode strings are a different story.
            (eq? (larceny:get-feature 'string-representation) 'flat4))
+          ((stop-and-copy generational regional)
+           (eq? feature (larceny:get-feature 'gc-technology)))
           ((posix)
            (boolean (member (larceny:get-feature 'os-name)
                             '("SunOS"
@@ -153,6 +155,9 @@
           ((clr)
            (string=? (larceny:get-feature 'arch-name)
                      "CLR"))
+          ((x86-64)
+           (string=? (larceny:get-feature 'arch-name)
+                     "X86-64"))
           ((llvm lp64 ilp64)
            ;; Sadly.
            #f)
@@ -245,6 +250,9 @@
     unicode-8              ; nonstandard
     unicode-9              ; nonstandard
     unicode-10             ; nonstandard
+    stop-and-copy          ; nonstandard
+    generational           ; nonstandard
+    regional               ; nonstandard
     posix
     windows
     unix darwin gnu-linux bsd freebsd solaris
